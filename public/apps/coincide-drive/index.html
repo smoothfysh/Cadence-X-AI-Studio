@@ -494,6 +494,48 @@
       background-color: var(--cobalt-soft);
     }
 
+    .btn-playstore {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background-color: var(--text-primary);
+      color: #FFFFFF !important;
+      padding: 9px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid #0F172A;
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-playstore:hover {
+      background-color: #1E293B;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .btn-playstore-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    .btn-playstore-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+
+    .btn-playstore-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+
     .handwriting-note {
       font-family: 'Caveat', cursive;
       font-size: 22px;
@@ -1395,7 +1437,19 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#how-it-works" class="btn-primary">See How Sync Works</a>
+          <a href="https://play.google.com/store/apps/details?id=com.coincide.drive" target="_blank" rel="noopener noreferrer" class="btn-playstore">
+            <svg width="22" height="24" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M1.22 0.72C0.95 1.01 0.79 1.46 0.79 2.04V23.96C0.79 24.54 0.95 24.99 1.22 25.28L1.3 25.35L13.58 13.07V12.93L1.3 0.65L1.22 0.72Z" fill="#00D2FF"/>
+              <path d="M17.67 17.16L13.58 13.07V12.93L17.67 8.84L17.77 8.9L22.61 11.65C23.99 12.43 23.99 13.71 22.61 14.5L17.77 17.25L17.67 17.16Z" fill="#FFD500"/>
+              <path d="M17.77 17.25L13.58 13.06L1.22 25.28C1.68 25.76 2.44 25.82 3.29 25.34L17.77 17.25Z" fill="#FF3A44"/>
+              <path d="M17.77 8.9L3.29 0.66C2.44 0.18 1.68 0.24 1.22 0.72L13.58 13.08L17.77 8.9Z" fill="#00F076"/>
+            </svg>
+            <span class="btn-playstore-text">
+              <span class="btn-playstore-sub">Get it on</span>
+              <span class="btn-playstore-title">Google Play</span>
+            </span>
+          </a>
+          <a href="#how-it-works" class="btn-secondary">See How Sync Works</a>
           <a href="#unlock-five-folders" class="btn-secondary">☕ Unlock 5 Folders</a>
           <a href="#privacy-policy" class="btn-secondary">Read Privacy Policy</a>
           <div class="handwriting-note">
@@ -2012,7 +2066,6 @@
             </li>
             <li><strong>Email:</strong> <a href="mailto:coincidedrive@cadence-x.com">coincidedrive@cadence-x.com</a>
             </li>
-            <li><strong>Source Repository:</strong> <a href="https://github.com/smoothfysh/Coincide-Drive" target="_blank" rel="noopener noreferrer">github.com/smoothfysh/Coincide-Drive</a></li>
           </ul>
         </div>
       </div>
