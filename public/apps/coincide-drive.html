@@ -1360,6 +1360,240 @@
         text-align: center;
       }
     }
+    /* ── Compact Hero Highlights & FAQ Accordion Additions ── */
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 28px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .section-header-row .section-intro {
+      margin-bottom: 0;
+    }
+
+    .accordion-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-toggle-all {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      border: 1px solid #BFDBFE;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-toggle-all:hover {
+      background: #DBEAFE;
+    }
+
+    [command="--toggle-all"][aria-expanded="true"] .expand,
+    [command="--toggle-all"][aria-expanded="false"] .collapse {
+      display: none;
+    }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--border-medium);
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+    }
+
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 24px;
+      cursor: pointer;
+      user-select: none;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-summary:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+
+    .faq-summary::before {
+      content: "";
+      inline-size: 18px;
+      block-size: 18px;
+      flex-shrink: 0;
+      background-color: var(--cobalt);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    .faq-item[open] > .faq-summary::before {
+      rotate: 0deg;
+    }
+
+    .faq-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: var(--bg-surface-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .faq-item::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .faq-item:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .faq-summary::before {
+        transition: rotate 0.2s ease;
+      }
+
+      .faq-item::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.3s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .faq-body {
+      padding: 0 24px 24px 56px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    @media (max-width: 640px) {
+      .faq-body {
+        padding: 0 20px 20px 20px;
+      }
+
+      .faq-tag {
+        display: none;
+      }
+    }
+
+    .mini-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .mini-step-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .mini-step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--cobalt);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .mini-step-card strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15.5px;
+    }
+
+    .mini-step-card p {
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    .dark-engine-compact {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 8px;
+    }
+
+    .dark-engine-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
   </style>
 </head>
 
@@ -1394,9 +1628,8 @@
       </div>
       <div class="subnav-pills">
         <a href="#overview" class="subnav-pill">Overview</a>
-        <a href="#how-it-works" class="subnav-pill">How It Works</a>
         <a href="#unlock-five-folders" class="subnav-pill">1 Free / 5 Folders</a>
-        <a href="#permissions" class="subnav-pill">Permissions &amp; Access</a>
+        <a href="#faq-and-details" class="subnav-pill">How It Works &amp; FAQ</a>
         <a href="#privacy-policy" class="subnav-pill">Privacy Policy</a>
       </div>
     </div>
@@ -1414,26 +1647,14 @@
           <em>Your files, in both places.</em>
         </h1>
         <p class="hero-desc">
-          A focused Android utility that keeps folders on your phone and folders in your Google Drive seamlessly
-          synchronized two ways (including all nested subfolders)—built for Obsidian vaults, Markdown notes, and total
-          local file ownership.
+          Two-way folder sync between Google Drive and your Android phone—built for Obsidian vaults, Markdown notes,
+          and true local file ownership.
         </p>
 
-        <div class="featured-notes">
-          <p>
-            <strong>Why we built it:</strong> Google Drive’s official Android app streams files on demand, which means
-            third-party apps like Obsidian or local Markdown editors cannot open or edit a folder of notes directly on
-            your phone.
-          </p>
-          <p>
-            <strong>1 Folder Free Forever · Up to 5 Folders Unlocked:</strong> Sync 1 folder pair (and all its
-            subfolders) completely free with no time limits. Support the project once via Buy Me a Coffee to unlock up
-            to 5 concurrent folder pairs across one or multiple Google accounts—no monthly or yearly renewals ever.
-          </p>
-          <p>
-            <strong>Zero external servers:</strong> Coincide Drive runs 100% locally on your Android device,
-            communicating directly with your own Google Drive account. Only changed files are transferred.
-          </p>
+        <div class="hero-highlights">
+          <span class="hero-chip"><span class="hero-chip-dot"></span> Works offline with Obsidian &amp; Markor</span>
+          <span class="hero-chip"><span class="hero-chip-dot"></span> 1 folder free forever</span>
+          <span class="hero-chip"><span class="hero-chip-dot"></span> 100% on-device · Zero external servers</span>
         </div>
 
         <div class="hero-actions">
@@ -1449,9 +1670,9 @@
               <span class="btn-playstore-title">Google Play</span>
             </span>
           </a>
-          <a href="#how-it-works" class="btn-secondary">See How Sync Works</a>
           <a href="#unlock-five-folders" class="btn-secondary">☕ Unlock 5 Folders</a>
-          <a href="#privacy-policy" class="btn-secondary">Read Privacy Policy</a>
+          <a href="#faq-and-details" class="btn-secondary">How It Works &amp; FAQ</a>
+          <a href="#privacy-policy" class="btn-secondary">Privacy Policy</a>
           <div class="handwriting-note">
             Local files.<br>
             Zero bloat.
@@ -1519,157 +1740,7 @@
 
     <hr class="editorial-divider">
 
-    <!-- ── 2. How Coincide Drive Works ── -->
-    <section id="how-it-works">
-      <div class="section-intro">
-        <span class="section-eyebrow">HOW IT WORKS</span>
-        <h2 class="section-title">Set it up once. Let it work quietly in the background.</h2>
-        <p class="section-desc">
-          Coincide Drive is designed for simplicity. You don’t need to manage individual file uploads or worry about
-          overwriting edits made on another device and every subfolder inside your chosen folder is synced
-          automatically.
-        </p>
-      </div>
-
-      <!-- 3-Step Setup Cards -->
-      <div class="steps-grid">
-        <div class="step-card">
-          <div>
-            <span class="step-num">Step 01</span>
-            <h3>Connect Google Drive</h3>
-            <p>
-              Sign in securely using Google’s official sign-in flow. You can even connect different Google accounts for
-              different folder pairs; Coincide Drive never sees your password.
-            </p>
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div>
-            <span class="step-num">Step 02</span>
-            <h3>Link Your Folders</h3>
-            <p>
-              Choose a folder in your Google Drive and a folder on your phone. All files and nested subfolders are kept
-              in 2-way sync so apps like Obsidian, Markor, or PDF readers can edit them locally anytime.
-            </p>
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div>
-            <span class="step-num">Step 03</span>
-            <h3>Control &amp; Monitor Live</h3>
-            <p>
-              Pause or resume individual folders with a single toggle, watch live file progress (e.g., <em>Syncing
-                12/40</em>), inspect detailed sync history logs, and set rules like "Only on Wi-Fi."
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dark Precision Engine Section (Cadence-X Signature Style) -->
-      <div class="dark-architecture-box">
-        <div class="dark-header-flex">
-          <div>
-            <span class="dark-eyebrow">SMART DIFFERENTIAL SYNC ENGINE</span>
-            <h3 class="dark-title">Only Changed Files Are Transferred</h3>
-            <p class="dark-sub">
-              Coincide Drive never re-uploads or re-downloads your entire folder tree on every schedule. Instead, it
-              performs a fast, lightweight check across all subfolders and transfers only the exact files that changed.
-            </p>
-          </div>
-          <div class="dark-handwriting">
-            Fast checks.<br>
-            Zero wasted data.
-          </div>
-        </div>
-
-        <div class="dark-grid-4">
-          <div class="dark-feature-item">
-            <div class="icon-box">🔍</div>
-            <h4>1. Recursive Metadata Scan</h4>
-            <p>
-              At each sync interval, the app scans your linked folder and all nested subfolders, checking modification
-              times and MD5 checksums without downloading file contents.
-            </p>
-          </div>
-
-          <div class="dark-feature-item">
-            <div class="icon-box">🗃</div>
-            <h4>2. Local Snapshot Comparison</h4>
-            <p>
-              It compares the current phone and Drive states against a local cache stored privately on your phone to
-              pinpoint exactly what was added, edited, or deleted.
-            </p>
-          </div>
-
-          <div class="dark-feature-item">
-            <div class="icon-box">⚡</div>
-            <h4>3. Delta-Only Transfers</h4>
-            <p>
-              If you have 1,000 files and edit just 1 note, only that single note is uploaded or downloaded. If nothing
-              changed, 0 bytes of file content are transferred.
-            </p>
-          </div>
-
-          <div class="dark-feature-item">
-            <div class="icon-box">🛡</div>
-            <h4>4. "Keep Both" Safety</h4>
-            <p>
-              If a file was edited on both your phone and computer before a sync occurred, neither version is lost. Both
-              copies are saved side-by-side with a timestamp.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sync Behavior Matrix Table -->
-      <div class="editorial-table-wrap">
-        <table class="editorial-table">
-          <thead>
-            <tr>
-              <th>What Happened Since Last Sync</th>
-              <th>Action Taken by Coincide Drive</th>
-              <th>Data Impact</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Unchanged on both Phone &amp; Google Drive</strong></td>
-              <td>File is skipped immediately.</td>
-              <td><span class="badge-tag skip">0 Bytes Transferred</span></td>
-            </tr>
-            <tr>
-              <td><strong>Added or edited on your Phone</strong></td>
-              <td>Uploads only that specific file to your Google Drive folder (creating any new subfolders
-                automatically).</td>
-              <td><span class="badge-tag up">Single File Upload</span></td>
-            </tr>
-            <tr>
-              <td><strong>Added or edited on Google Drive</strong></td>
-              <td>Downloads only that specific file to your phone folder (preserving the exact subfolder structure).
-              </td>
-              <td><span class="badge-tag down">Single File Download</span></td>
-            </tr>
-            <tr>
-              <td><strong>Deleted on one side (untouched on the other)</strong></td>
-              <td>Removes the file on the other side so both folders remain identical.</td>
-              <td><span class="badge-tag skip">Metadata Only</span></td>
-            </tr>
-            <tr>
-              <td><strong>Edited on BOTH sides before a sync ran</strong></td>
-              <td><strong>Keep Both Conflict Resolution:</strong> Preserves your phone version and saves the Google
-                Drive version with a <code>_conflict_timestamp</code> filename so zero work is lost.</td>
-              <td><span class="badge-tag safe">Lossless Protection</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <hr class="editorial-divider">
-
-    <!-- ── 3. Plans & Support (1 Folder Free Forever / Unlock Up to 5 Folders) ── -->
+    <!-- ── 2. Plans & Support (1 Folder Free Forever / Unlock Up to 5 Folders) ── -->
     <section id="unlock-five-folders">
       <div class="section-intro">
         <span class="section-eyebrow">SIMPLE &amp; HONEST PRICING</span>
@@ -1787,80 +1858,214 @@
 
     <hr class="editorial-divider">
 
-    <!-- ── 4. Permissions & What Coincide Drive Has Access To ── -->
-    <section id="permissions">
-      <div class="section-intro">
-        <span class="section-eyebrow terracotta">TRANSPARENCY &amp; ACCESS</span>
-        <h2 class="section-title">What Coincide Drive has access to—and why.</h2>
-        <p class="section-desc">
-          We believe utilities should request only the permissions required to do their job and explain them in plain
-          language.
-        </p>
+    <!-- ── 3. Bundled FAQ & Accordion (How It Works + Sync Engine + Permissions) ── -->
+    <section id="faq-and-details" class="accordion" aria-labelledby="faq-heading">
+      <div class="section-header-row">
+        <div class="section-intro">
+          <span class="section-eyebrow">HOW IT WORKS · PERMISSIONS · FAQ</span>
+          <h2 id="faq-heading" class="section-title">Everything else, only when you need it.</h2>
+          <p class="section-desc">
+            Tap any question below to inspect how background sync works, conflict safety, or what permissions Coincide Drive uses.
+          </p>
+        </div>
+
+        <div class="accordion-controls">
+          <span class="handwriting-note" style="font-size: 20px;">No wall of text!</span>
+          <button type="button" class="btn-toggle-all" commandfor="faq-and-details" command="--toggle-all" aria-expanded="false">
+            <span class="expand">Expand all</span>
+            <span class="collapse">Collapse all</span>
+          </button>
+        </div>
       </div>
 
-      <div class="permissions-grid">
-        <!-- Permission 1 -->
-        <div class="perm-card">
-          <div class="perm-header">
-            <h3 class="perm-title">Google Account Identity</h3>
-            <span class="perm-scope">email · profile</span>
+      <div class="accordion-list">
+        <!-- FAQ 1: 3-Step Setup -->
+        <details class="faq-item" open>
+          <summary class="faq-summary">
+            How do I set up Coincide Drive?
+            <span class="faq-tag">Setup · 3 Steps</span>
+          </summary>
+          <div class="faq-body">
+            <p style="margin-top: 0;">Set it up once and let it work quietly in the background—every nested subfolder inside your chosen folder is synced automatically.</p>
+            <div class="mini-steps-grid">
+              <div class="mini-step-card">
+                <span class="mini-step-num">STEP 01</span>
+                <strong>Connect Google Drive</strong>
+                <p>Sign in securely using Google’s official sign-in flow. You can connect different Google accounts for different folder pairs; Coincide Drive never sees your password.</p>
+              </div>
+              <div class="mini-step-card">
+                <span class="mini-step-num">STEP 02</span>
+                <strong>Link Your Folders</strong>
+                <p>Choose a folder in your Google Drive and a folder on your phone. All files and nested subfolders stay in 2-way sync so apps like Obsidian, Markor, or PDF readers can edit them locally anytime.</p>
+              </div>
+              <div class="mini-step-card">
+                <span class="mini-step-num">STEP 03</span>
+                <strong>Control &amp; Monitor Live</strong>
+                <p>Pause or resume individual folders with a single toggle, watch live file progress (e.g., <em>Syncing 12/40</em>), inspect detailed sync history logs, and set rules like "Only on Wi-Fi."</p>
+              </div>
+            </div>
           </div>
-          <p class="perm-desc">
-            Used to display your connected Google account name, email address, and profile avatar inside the app,
-            authenticate requests to your Google Drive for each configured folder pair, and verify your offline
-            <code>CADX-YYYY-YYYY</code> supporter unlock code.
-          </p>
-          <div class="perm-limit">
-            ✓ Stored only on your phone. Never sent to any external server or third party.
-          </div>
-        </div>
+        </details>
 
-        <!-- Permission 2 -->
-        <div class="perm-card">
-          <div class="perm-header">
-            <h3 class="perm-title">Google Drive File &amp; Folder Access</h3>
-            <span class="perm-scope">auth/drive</span>
-          </div>
-          <p class="perm-desc">
-            Required so you can browse your existing Google Drive folders to pick a sync target, and so the app can
-            list, download, upload, and update files and subfolders inside your chosen folder pairs (including files
-            created on your computer or other devices).
-          </p>
-          <div class="perm-limit">
-            ✓ Coincide Drive only syncs the specific folders you select during setup.
-          </div>
-        </div>
+        <!-- FAQ 2: Smart Differential Sync Engine -->
+        <details class="faq-item">
+          <summary class="faq-summary">
+            How does it sync without wasting mobile data or battery?
+            <span class="faq-tag">Sync Engine</span>
+          </summary>
+          <div class="faq-body">
+            <div class="dark-engine-compact">
+              <div class="dark-engine-header">
+                <div>
+                  <span class="dark-eyebrow">SMART DIFFERENTIAL SYNC ENGINE</span>
+                  <h3 class="dark-title" style="font-size: 24px; margin-bottom: 0;">Only Changed Files Are Transferred</h3>
+                </div>
+                <div class="dark-handwriting" style="font-size: 22px;">
+                  Fast checks. Zero wasted data.
+                </div>
+              </div>
 
-        <!-- Permission 3 -->
-        <div class="perm-card">
-          <div class="perm-header">
-            <h3 class="perm-title">Selected Phone Folders</h3>
-            <span class="perm-scope">Android Storage Access Framework</span>
+              <div class="dark-grid-4">
+                <div class="dark-feature-item">
+                  <h4>1. Recursive Metadata Scan</h4>
+                  <p>At each sync interval, the app scans your linked folder and all nested subfolders, checking modification times and MD5 checksums without downloading file contents.</p>
+                </div>
+                <div class="dark-feature-item">
+                  <h4>2. Local Snapshot Comparison</h4>
+                  <p>It compares the current phone and Drive states against a local cache stored privately on your phone to pinpoint exactly what was added, edited, or deleted.</p>
+                </div>
+                <div class="dark-feature-item">
+                  <h4>3. Delta-Only Transfers</h4>
+                  <p>If you have 1,000 files and edit just 1 note, only that single note is uploaded or downloaded. If nothing changed, 0 bytes of file content are transferred.</p>
+                </div>
+                <div class="dark-feature-item">
+                  <h4>4. "Keep Both" Safety</h4>
+                  <p>If a file was edited on both your phone and computer before a sync occurred, neither version is lost. Both copies are saved side-by-side with a timestamp.</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <p class="perm-desc">
-            Uses Android’s built-in system folder picker to grant access strictly to the local folder(s) you choose.
-            Coincide Drive cannot read your photos, messages, or any other unlinked folders on your phone.
-          </p>
-          <div class="perm-limit">
-            ✓ Scoped strictly to your chosen folders. You can pause or unlink any folder anytime.
-          </div>
-        </div>
+        </details>
 
-        <!-- Permission 4 -->
-        <div class="perm-card">
-          <div class="perm-header">
-            <h3 class="perm-title">Background Sync &amp; Network Status</h3>
-            <span class="perm-scope">WorkManager · Battery Saver</span>
+        <!-- FAQ 3: Sync Behavior Matrix -->
+        <details class="faq-item">
+          <summary class="faq-summary">
+            What happens if a file is edited on both my phone and computer?
+            <span class="faq-tag">Conflict Safety</span>
+          </summary>
+          <div class="faq-body">
+            <p style="margin-top: 0;">Coincide Drive uses lossless <strong>Keep Both</strong> conflict resolution—neither version is ever overwritten.</p>
+            <div class="editorial-table-wrap" style="margin-top: 12px;">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>What Happened Since Last Sync</th>
+                    <th>Action Taken by Coincide Drive</th>
+                    <th>Data Impact</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Unchanged on both Phone &amp; Google Drive</strong></td>
+                    <td>File is skipped immediately.</td>
+                    <td><span class="badge-tag skip">0 Bytes Transferred</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Added or edited on your Phone</strong></td>
+                    <td>Uploads only that specific file to your Google Drive folder (creating any new subfolders automatically).</td>
+                    <td><span class="badge-tag up">Single File Upload</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Added or edited on Google Drive</strong></td>
+                    <td>Downloads only that specific file to your phone folder (preserving the exact subfolder structure).</td>
+                    <td><span class="badge-tag down">Single File Download</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Deleted on one side (untouched on the other)</strong></td>
+                    <td>Removes the file on the other side so both folders remain identical.</td>
+                    <td><span class="badge-tag skip">Metadata Only</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Edited on BOTH sides before a sync ran</strong></td>
+                    <td><strong>Keep Both Conflict Resolution:</strong> Preserves your phone version and saves the Google Drive version with a <code>_conflict_timestamp</code> filename so zero work is lost.</td>
+                    <td><span class="badge-tag safe">Lossless Protection</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <p class="perm-desc">
-            Checks whether you are on Wi-Fi or mobile data before syncing, restores your sync schedule when your phone
-            restarts, and optionally requests unrestricted background battery usage so Android doesn't pause your
-            scheduled syncs when the app is closed.
-          </p>
-          <div class="perm-limit">
-            ✓ Runs only on your configured schedule (e.g., every 15 mins or 1 hour).
+        </details>
+
+        <!-- FAQ 4: Permissions & Access -->
+        <details class="faq-item">
+          <summary class="faq-summary">
+            What does Coincide Drive have access to—and why?
+            <span class="faq-tag">Permissions</span>
+          </summary>
+          <div class="faq-body">
+            <p style="margin-top: 0;">We believe utilities should request only the permissions required to do their job and explain them in plain language.</p>
+            <div class="permissions-grid" style="margin-top: 12px;">
+              <div class="perm-card">
+                <div class="perm-header">
+                  <h3 class="perm-title">Google Account Identity</h3>
+                  <span class="perm-scope">email · profile</span>
+                </div>
+                <p class="perm-desc">
+                  Used to display your connected Google account name, email address, and profile avatar inside the app,
+                  authenticate requests to your Google Drive for each configured folder pair, and verify your offline
+                  <code>CADX-YYYY-YYYY</code> supporter unlock code.
+                </p>
+                <div class="perm-limit">
+                  ✓ Stored only on your phone. Never sent to any external server or third party.
+                </div>
+              </div>
+
+              <div class="perm-card">
+                <div class="perm-header">
+                  <h3 class="perm-title">Google Drive File &amp; Folder Access</h3>
+                  <span class="perm-scope">auth/drive</span>
+                </div>
+                <p class="perm-desc">
+                  Required so you can browse your existing Google Drive folders to pick a sync target, and so the app can
+                  list, download, upload, and update files and subfolders inside your chosen folder pairs (including files
+                  created on your computer or other devices).
+                </p>
+                <div class="perm-limit">
+                  ✓ Coincide Drive only syncs the specific folders you select during setup.
+                </div>
+              </div>
+
+              <div class="perm-card">
+                <div class="perm-header">
+                  <h3 class="perm-title">Selected Phone Folders</h3>
+                  <span class="perm-scope">Android Storage Access Framework</span>
+                </div>
+                <p class="perm-desc">
+                  Uses Android’s built-in system folder picker to grant access strictly to the local folder(s) you choose.
+                  Coincide Drive cannot read your photos, messages, or any other unlinked folders on your phone.
+                </p>
+                <div class="perm-limit">
+                  ✓ Scoped strictly to your chosen folders. You can pause or unlink any folder anytime.
+                </div>
+              </div>
+
+              <div class="perm-card">
+                <div class="perm-header">
+                  <h3 class="perm-title">Background Sync &amp; Network Status</h3>
+                  <span class="perm-scope">WorkManager · Battery Saver</span>
+                </div>
+                <p class="perm-desc">
+                  Checks whether you are on Wi-Fi or mobile data before syncing, restores your sync schedule when your phone
+                  restarts, and optionally requests unrestricted background battery usage so Android doesn't pause your
+                  scheduled syncs when the app is closed.
+                </p>
+                <div class="perm-limit">
+                  ✓ Runs only on your configured schedule (e.g., every 15 mins or 1 hour).
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -2090,4 +2295,36 @@
 
 
 
+  <script>
+    // Expand all / Collapse all with invoker commands + click fallback for older browsers
+    (function () {
+      var accordion = document.getElementById("faq-and-details");
+      var toggleBtn = accordion && accordion.querySelector('[command="--toggle-all"]');
+      if (!accordion || !toggleBtn) return;
+
+      function toggleAll() {
+        var expand = toggleBtn.getAttribute("aria-expanded") !== "true";
+        var items = accordion.querySelectorAll(".accordion-list > details");
+        for (var i = 0; i < items.length; i++) {
+          items[i].open = expand;
+        }
+        toggleBtn.setAttribute("aria-expanded", String(expand));
+      }
+
+      if (Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")) {
+        accordion.addEventListener("command", function (event) {
+          if (event.command === "--toggle-all") toggleAll();
+        }, { capture: true });
+      } else {
+        toggleBtn.addEventListener("click", toggleAll);
+      }
+
+      accordion.addEventListener("toggle", function (event) {
+        if (!event.target.matches(".accordion-list > details")) return;
+        var items = accordion.querySelectorAll(".accordion-list > details");
+        var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
+        toggleBtn.setAttribute("aria-expanded", String(allOpen));
+      }, { capture: true });
+    })();
+  </script>
 </body></html>
