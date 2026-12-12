@@ -185,9 +185,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
           )}
 
           <form id="form" ref={formRef} onSubmit={handleSubmit} className="space-y-4">
-            {/* Hidden Config Fields */}
+            {/* Hidden Config Fields & Honeypot */}
             <input type="hidden" name="subject" value="Cadence-X Consultation Inquiry" />
             <input type="hidden" name="from_name" value="Cadence-X Consultation Form" />
+            <input
+              type="checkbox"
+              name="botcheck"
+              className="hidden"
+              style={{ display: 'none' }}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
 
             {/* Grid: Name & Email */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -199,6 +208,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   type="text"
                   name="name"
                   required
+                  maxLength={100}
                   placeholder="e.g. Sarah Jenkins"
                   className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8E4DA] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#1D4ED8]/30 focus:border-[#1D4ED8] transition-all text-slate-900 placeholder:text-slate-400"
                 />
@@ -212,6 +222,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                   type="email"
                   name="email"
                   required
+                  maxLength={254}
                   placeholder="sarah@company.com"
                   className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8E4DA] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#1D4ED8]/30 focus:border-[#1D4ED8] transition-all text-slate-900 placeholder:text-slate-400"
                 />
@@ -227,6 +238,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
                 <input
                   type="text"
                   name="company"
+                  maxLength={150}
                   placeholder="e.g. Acme Tech / Founder"
                   className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8E4DA] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#1D4ED8]/30 focus:border-[#1D4ED8] transition-all text-slate-900 placeholder:text-slate-400"
                 />
@@ -258,6 +270,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, on
               <textarea
                 name="message"
                 required
+                maxLength={3000}
                 rows={3}
                 placeholder="Tell me about your product stage, current hurdles, or what you're looking to achieve..."
                 className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8E4DA] rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#1D4ED8]/30 focus:border-[#1D4ED8] transition-all text-slate-900 placeholder:text-slate-400 resize-none"

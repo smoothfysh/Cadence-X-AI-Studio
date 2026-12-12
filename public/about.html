@@ -4,6 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://flagcdn.com; connect-src 'self'; object-src 'none'; base-uri 'self';">
   <title>About Anushka Jayawardana — Cadence-X</title>
   <meta name="description"
     content="About Anushka Jayawardana — product strategist, engineer, and creator of Cadence-X. 20+ years shipping software.">
@@ -36,14 +38,7 @@
       }
     })();
   </script>
-  <script src="./support.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
-</head>
-
-<body>
-  <x-dc>
-    <helmet>
-      <style>
+  <style>
         /* ── Design Tokens & Base Styles ── */
         *,
         *::before,
@@ -1022,7 +1017,9 @@
           }
         }
       </style>
-    </helmet>
+</head>
+
+<body>
 
     <!-- Cadence-X Sticky Header Navigation -->
     <header class="cx-header">
@@ -1312,8 +1309,6 @@
 
     </main>
 
-  </x-dc>
-
   <!-- Optional dynamic markdown synchronization -->
   <script>
     (function () {
@@ -1387,13 +1382,6 @@
       }
     })();
   </script>
-
-  <script type="text/x-dc" data-dc-script data-props="{}">
-// Backwards compatibility hook for dc-runtime environments
-class Component extends DCLogic {
-  componentDidMount() {}
-}
-</script>
 </body>
 
 </html>
